@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Count</title>
+</head>
+<body>
+    <script>
+         const words = (str) => {
+   return str.replace(/[.,]/g, "") .split(" ");               
+ };
+ const wordFrequency = (wordsArray) => {
+   const frequency = {};
+
+   const uniqueWords = [...new Set(wordsArray)];
+   uniqueWords.forEach((word) => {
+     let count = 0;
+
+     wordsArray.forEach((w) => {
+       if (w === word) {
+         count++;
+       }
+     });
+     frequency[word] = count;
+   });
+
+   return frequency;
+ };
+
+ const text ="Hello user i am react Happy coding! Hello React Happy Programming";
+
+ const wordArray = words(text);
+
+ const result = wordFrequency(wordArray);
+    console.log(result); 
+
+    </script>
+</body>
+</html>
